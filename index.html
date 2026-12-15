@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Miles Shvets · Product Manager, Seattle</title>
+<meta name="description" content="Miles Shvets, product manager in Seattle. Marketplaces, operations-heavy products and practical AI." />
+<link rel="canonical" href="https://mjiles.github.io/" />
+<meta name="theme-color" content="#161b45" />
+<!-- link previews (LinkedIn, Slack, iMessage) -->
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Miles Shvets · Product Manager" />
+<meta property="og:description" content="Miles Shvets, product manager in Seattle. Marketplaces, operations-heavy products and practical AI." />
+<meta property="og:url" content="https://mjiles.github.io/" />
+<meta property="og:image" content="https://mjiles.github.io/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Miles Shvets, product manager in Seattle" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161b45'/%3E%3Crect x='8' y='8' width='48' height='48' fill='none' stroke='%23ec3aab' stroke-width='5'/%3E%3Ctext x='32' y='45' font-family='Arial Black,sans-serif' font-size='34' text-anchor='middle' fill='%23ec3aab'%3EM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<!-- structured data so search engines know who this page is about -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Miles Shvets",
+  "url": "https://mjiles.github.io/",
+  "jobTitle": "Product Manager",
+  "address": { "@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA" },
+  "alumniOf": "University of Washington, Foster School of Business",
+  "sameAs": ["https://www.linkedin.com/in/miles-shvets", "https://github.com/mjiles"]
+}
+</script>
+<style>
+  :root {
+    --navy: #161b45;
+    --navy-2: #10143a;
+    --red: #b3111c;
+    --pink: #ec3aab;
+    --blue: #2c49d8;
+    --blue-lift: #6f86ff;
+    --paper: #e9e3d6;
+    --ink: #f3e9ef;
+    --display: 'Rubik Mono One', 'Arial Black', Impact, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--navy); scroll-behavior: smooth; }
+  body {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    color: var(--ink); background: var(--navy);
+    font-size: 19px; line-height: 1.7; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px dashed var(--pink); outline-offset: 4px; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--paper); color: var(--navy-2); padding: 8px 14px; font-weight: 700; }
+  .skip:focus { left: 8px; }
+  .sr { position: absolute; left: -9999px; }
+
+  /* canvas grain */
+  body::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: .42; mix-blend-mode: multiply;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 99;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, transparent 1px 3px);
+  }
+
+  /* grit on big type and shapes only; paragraph text never wobbles */
+  .rough  { filter: url(#rough); }
+  .rough2 { filter: url(#rough2); }
+  .paint { position: relative; isolation: isolate; }
+  .paint::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: var(--fill, var(--paper)); filter: url(#rough2);
+  }
+  .display { font-family: var(--display); text-transform: uppercase; font-weight: 400; }
+
+  /* ---------- top bar ---------- */
+  .bar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 22px 5vw; position: relative; z-index: 5; flex-wrap: wrap; gap: 10px; font-size: 16px;
+  }
+  .bar nav a { margin-left: 22px; text-decoration: none; }
+  .bar nav a:hover { text-decoration: underline wavy var(--pink); text-underline-offset: 5px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 4vw 0 7vw; overflow: hidden; }
+  .band { position: absolute; background: var(--red); z-index: 0; }
+  .band.a { left: -10%; right: -10%; top: 9%; height: 46%; transform: rotate(-6deg); }
+  .band.b { left: 30%; right: -20%; top: 62%; height: 24%; transform: rotate(-14deg); background: var(--blue); opacity: .9; }
+  .band.c { left: -15%; width: 55%; top: 68%; height: 16%; transform: rotate(9deg); }
+
+  .ladder { position: relative; z-index: 2; margin: 0 5vw; --n: 12; font-size: min(9vw, calc(80vw / var(--n))); }
+  .row {
+    display: grid; grid-template-columns: repeat(var(--n), 1fr);
+    border-top: .07em solid currentColor; border-bottom: .07em solid currentColor; margin-bottom: .35em;
+  }
+  .row span { display: flex; align-items: center; justify-content: center; padding: .25em 0 .18em; border-left: .07em solid currentColor; line-height: 1; }
+  .row span:last-child { border-right: .07em solid currentColor; }
+  .row.r1, .row.r2 { color: var(--pink); }
+  .row.r2 span:nth-child(n+6) { color: var(--blue); }
+  .row.r3 { color: var(--blue); opacity: .85; height: .9em; overflow: hidden; border-bottom: 0; }
+  .row span:nth-child(3n+2) { transform: translateY(.04em) rotate(-3deg); }
+  .row span:nth-child(4n+1) { transform: rotate(2deg); }
+
+  .hero-grid { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 420px); gap: 36px; margin: 6vw 5vw 0; align-items: start; }
+  .intro { --fill: var(--paper); color: #1b1b2a; padding: 24px 28px 26px; transform: rotate(-1.2deg); box-shadow: 6px 7px 0 var(--navy-2); }
+  .intro .role { font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--red); margin-bottom: 8px; }
+  .intro p { font-size: 20px; line-height: 1.55; }
+  .status { margin-top: 14px; font-size: 16px; font-weight: 700; border-top: 2px dashed rgba(27,27,42,.35); padding-top: 10px; }
+
+  /* reader lens: who's reading? */
+  .lens { --fill: var(--navy-2); padding: 20px 22px 22px; transform: rotate(1deg); border: 0; }
+  .lens .q { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; opacity: .85; }
+  .lens .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .lens button {
+    font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; color: var(--ink);
+    background: transparent; border: 2px solid var(--ink); padding: 2px 10px;
+  }
+  .lens button[aria-selected="true"] { background: var(--pink); border-color: var(--pink); color: var(--navy-2); }
+  .lens ul { list-style: none; font-size: 16px; line-height: 1.55; }
+  .lens li { padding-left: 18px; position: relative; margin-bottom: 7px; }
+  .lens li::before { content: '■'; position: absolute; left: 0; color: var(--pink); font-size: 11px; top: 4px; }
+  .lens .go { display: inline-block; margin-top: 6px; font-weight: 700; font-size: 16px; }
+
+  /* ---------- link slabs ---------- */
+  .links { display: flex; flex-wrap: wrap; gap: 22px; margin: 44px 5vw 0; position: relative; z-index: 3; }
+  .slab { display: inline-block; text-decoration: none; font-family: var(--display); font-size: clamp(20px, 3vw, 32px); padding: 16px 26px 14px; transition: transform .15s; }
+  .slab .t { display: inline-block; filter: url(#rough2); }
+  .slab.li { --fill: var(--pink); color: var(--navy-2); transform: rotate(-2deg); }
+  .slab.gh { --fill: var(--blue); color: var(--ink); transform: rotate(1.5deg); }
+  .slab.em { --fill: var(--paper); color: var(--navy-2); transform: rotate(-.8deg); }
+  .slab:hover { transform: rotate(0) scale(1.04); }
+  .slab small { display: block; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; margin-top: 4px; }
+
+  /* ---------- sections ---------- */
+  section { position: relative; padding: 80px 5vw; }
+  .label { display: inline-block; font-family: var(--display); font-size: clamp(30px, 5.5vw, 64px); line-height: 1; margin-bottom: 18px; color: var(--pink); text-transform: uppercase; }
+  .label.blue { color: var(--blue-lift); }
+  .label .stroke { display: block; height: 10px; background: currentColor; margin-top: 10px; width: 110%; transform: rotate(-1.5deg); }
+  .lede { max-width: 700px; margin-bottom: 40px; opacity: .9; }
+
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; margin-top: 22px; }
+  .about p { margin-bottom: 18px; max-width: 640px; }
+  .tools { list-style: none; margin-bottom: 26px; }
+  .tools li { display: inline-block; margin: 0 10px 10px 0; padding: 3px 12px; border: 2px solid var(--ink); font-size: 16px; }
+  .tools li:nth-child(odd) { transform: rotate(-2deg); }
+  .tools li:nth-child(3n) { border-color: var(--pink); color: var(--pink); }
+  .aside-head { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; margin-bottom: 12px; opacity: .8; }
+  .offclock { border-left: 6px solid var(--pink); padding-left: 16px; font-style: italic; }
+
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .value .num { font-family: var(--display); font-size: 54px; line-height: 1; color: var(--blue-lift); margin-bottom: 14px; }
+  .value:nth-child(2) .num { color: var(--pink); }
+  .value h3 { font-weight: 700; font-size: 21px; line-height: 1.3; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .02em; }
+  .value p { font-size: 17px; line-height: 1.65; }
+
+  /* ---------- case studies ---------- */
+  .cases { list-style: none; max-width: 1000px; counter-reset: c; }
+  .cases > li { counter-increment: c; border-bottom: 2px dashed rgba(243,233,239,.35); }
+  .cases details > summary {
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 70px 1fr 40px; gap: 18px;
+    padding: 26px 6px; align-items: start;
+  }
+  .cases summary::-webkit-details-marker { display: none; }
+  .cases summary::before { content: counter(c, decimal-leading-zero); font-family: var(--display); color: var(--blue-lift); font-size: 22px; line-height: 1.4; }
+  .cases summary:hover h3 { text-decoration: underline wavy var(--pink); text-underline-offset: 6px; }
+  .cases h3 { font-family: var(--display); font-weight: 400; font-size: clamp(16px, 2vw, 22px); line-height: 1.35; }
+  .cases .tag { display: inline-block; font-weight: 700; font-size: 15px; padding: 0 9px; margin: 8px 0; --fill: var(--pink); color: var(--navy-2); transform: rotate(-1deg); }
+  .cases > li:nth-child(even) .tag { --fill: var(--blue); color: var(--ink); transform: rotate(1deg); }
+  .cases .result { display: block; max-width: 720px; }
+  .cases .result b { color: var(--pink); }
+  .cases .toggle { font-family: var(--display); font-size: 26px; color: var(--pink); line-height: 1.2; text-align: right; transition: transform .2s; }
+  .cases details[open] .toggle { transform: rotate(45deg); }
+  .case-body { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 36px; padding: 0 6px 34px 94px; max-width: 1000px; }
+  .case-body h4 { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--blue-lift); margin-bottom: 4px; }
+  .case-body p { font-size: 17px; line-height: 1.65; }
+  .case-body ul.did { list-style: none; font-size: 17px; line-height: 1.55; }
+  .case-body ul.did li { padding-left: 18px; position: relative; margin-bottom: 8px; }
+  .case-body ul.did li::before { content: '■'; position: absolute; left: 0; color: var(--pink); font-size: 11px; top: 5px; }
+  .case-body .full { grid-column: 1 / -1; border-left: 6px solid var(--pink); padding-left: 16px; font-style: italic; }
+  .case-tools { font-size: 15px; margin-top: 18px; }
+  .case-tools button { font: inherit; font-weight: 700; background: none; border: 0; color: var(--ink); text-decoration: underline; cursor: pointer; padding: 0; margin-right: 18px; }
+
+  /* ---------- experience ---------- */
+  .red-section { --fill: var(--red); margin: 40px 0; transform: rotate(-1.5deg); }
+  .red-section > * { transform: rotate(1.5deg); }
+  .red-section .label { color: var(--navy); margin-bottom: 36px; }
+  .jobs { list-style: none; max-width: 940px; }
+  .jobs li { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 22px 0; border-top: 3px solid var(--navy); }
+  .jobs li:last-child { border-bottom: 3px solid var(--navy); }
+  .jobs .when { font-weight: 700; }
+  .jobs h3 { font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.35; margin-bottom: 6px; }
+  .jobs h3 em { font-family: 'Courier Prime', monospace; font-style: italic; font-weight: 700; font-size: 18px; color: #ffd0ec; }
+
+  /* ---------- how I work ---------- */
+  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 50px; max-width: 1050px; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 22px 52px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; font-family: var(--display); font-size: 28px; color: var(--pink); }
+  .steps b { display: block; text-transform: uppercase; letter-spacing: .04em; }
+  .steps span { font-size: 17px; }
+  /* ---------- end ---------- */
+  .end { padding: 110px 5vw 70px; overflow: hidden; }
+  .end h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 6.5vw, 84px); line-height: 1.05; color: var(--pink); max-width: 1100px; text-transform: uppercase; }
+  .end h2 span { color: var(--blue-lift); }
+  .end p.sub { margin-top: 22px; max-width: 620px; }
+  .end .links { margin: 40px 0 0; }
+  .copy-btn { font: inherit; font-size: 15px; font-weight: 700; margin-top: 18px; background: none; border: 0; color: var(--ink); text-decoration: underline; cursor: pointer; }
+  footer { padding: 30px 5vw 40px; font-size: 15px; opacity: .75; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer button { font: inherit; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+
+  @media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } .values { grid-template-columns: 1fr; gap: 30px; } }
+  @media (max-width: 760px) {
+    .about { grid-template-columns: 1fr; gap: 24px; }
+    .jobs li { grid-template-columns: 1fr; gap: 4px; }
+    .cases details > summary { grid-template-columns: 1fr 30px; }
+    .cases summary::before { display: none; }
+    .case-body { grid-template-columns: 1fr; padding-left: 6px; }
+    .bar nav a { margin: 0 14px 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+  /* print / save as PDF: a clean one-column version */
+  @media print {
+    body::before, body::after, .band, .ladder, .links, .lens, .bar nav, .case-tools, .copy-btn, footer button { display: none !important; }
+    html, body { background: #fff; color: #111; font-size: 12pt; }
+    .paint::before { display: none; }
+    .intro, .red-section, .red-section > * { transform: none; box-shadow: none; color: #111; }
+    .h1-print { display: block !important; font-family: var(--display); font-size: 26pt; margin: 0 5vw; }
+    .label, .end h2, .cases h3, .jobs h3 { color: #111 !important; filter: none !important; }
+    .label .stroke { display: none; }
+    section { padding: 18pt 5vw; break-inside: avoid-page; }
+    .case-body { display: grid !important; }
+    details > *:not(summary) { display: block; }
+  }
+  .h1-print { display: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  <filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+</svg>
+
+<div class="bar">
+  <div id="who"></div>
+  <nav aria-label="Sections"><a href="#about">about</a><a href="#work">case studies</a><a href="#jobs">experience</a><a href="#how">how I work</a><a href="#contact">contact</a></nav>
+</div>
+
+<header class="hero">
+  <div class="band a rough"></div>
+  <div class="band b rough"></div>
+  <div class="band c rough"></div>
+
+  <div class="ladder display rough" id="ladder" aria-hidden="true"></div>
+  <h1 class="sr" id="h1"></h1>
+  <div class="h1-print" id="h1-print"></div>
+
+  <div class="hero-grid">
+    <div class="intro paint">
+      <div class="role" id="role"></div>
+      <p id="tagline"></p>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="lens paint" id="lens">
+      <div class="q" id="lens-q">Who's reading?</div>
+      <div class="tabs" role="tablist" aria-labelledby="lens-q" id="lens-tabs"></div>
+      <div role="tabpanel" id="lens-panel" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="links">
+    <a class="slab li paint" data-link="linkedin" target="_blank" rel="noopener"><span class="t">LinkedIn</span><small>connect with me →</small></a>
+    <a class="slab gh paint" data-link="github" target="_blank" rel="noopener"><span class="t">GitHub</span><small>see what I build →</small></a>
+  </div>
+</header>
+
+<main id="main">
+<section id="about" aria-labelledby="about-h">
+  <div class="label rough2" id="about-h">About<span class="stroke"></span></div>
+  <div class="about">
+    <div id="about-text"></div>
+    <div>
+      <div class="aside-head">What I work with</div>
+      <ul class="tools" id="tools"></ul>
+      <div class="aside-head">Off the clock</div>
+      <p class="offclock" id="offclock"></p>
+    </div>
+  </div>
+</section>
+
+<section id="bring" aria-labelledby="bring-h">
+  <div class="label blue rough2" id="bring-h">What I bring<span class="stroke"></span></div>
+  <div class="values" id="values"></div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="label rough2" id="work-h">Case studies<span class="stroke"></span></div>
+  <p class="lede" id="case-lede"></p>
+  <ul class="cases" id="cases"></ul>
+  <div class="case-tools"><button type="button" id="open-all">Open all</button><button type="button" id="close-all">Close all</button></div>
+</section>
+
+<section id="jobs" class="red-section paint" aria-labelledby="jobs-h">
+  <div class="label rough2" id="jobs-h">Experience</div>
+  <ul class="jobs" id="jobs-list"></ul>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="label blue rough2" id="how-h">How I work<span class="stroke"></span></div>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section class="end" id="contact" aria-labelledby="closer">
+  <h2 class="rough2" id="closer"></h2>
+  <div class="links">
+    <a class="slab em paint" id="email-link"><span class="t">Email</span><small id="email-text"></small></a>
+    <a class="slab li paint" data-link="linkedin" target="_blank" rel="noopener"><span class="t">LinkedIn</span><small>send a message →</small></a>
+    <a class="slab gh paint" data-link="github" target="_blank" rel="noopener"><span class="t">GitHub</span><small>follow along →</small></a>
+  </div>
+  <button class="copy-btn" type="button" id="copy-email">Copy email address</button>
+</section>
+</main>
+
+<footer>
+  <span id="foot"></span>
+  <button type="button" onclick="window.print()">Print or save as PDF</button>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT THIS: everything on the page comes from here.
+   ============================================================ */
+const PROFILE = {
+  name: "Miles Shvets",
+  role: "Product manager · Seattle",
+  githubUser: "mjiles",
+  linkedin: "https://www.linkedin.com/in/miles-shvets",
+  email: "shvetsmiles@gmail.com",
+  status: "Available now. Based in Seattle, open to remote and hybrid product roles.",
+
+  tagline: "At COMC I launched a storefront for Trading Card Games, starting with Pokémon, and its sales doubled the following year. Most of my best work there happened somewhere between the software and the warehouse floor.",
+
+  /* the "who's reading?" switch: same facts, ordered for each reader */
+  lenses: [
+    { id: "recruiter", label: "Recruiter", points: [
+        "Product manager at COMC, an online trading card marketplace, for almost two years. Now a contract PM at Klasma.",
+        "Strongest in marketplaces, operations-heavy products and practical AI.",
+        "UW Foster, Finance and Information Systems. Second place in The Pokémon Company case competition."
+      ], go: { href: "#contact", text: "How to reach me →" } },
+    { id: "manager", label: "Hiring manager", points: [
+        "I owned the Trading Card Game category, from the first collector interviews through catalog, auctions, imaging and intake.",
+        "I spend time with the people doing the work before I write requirements, and I tend to turn one-off requests into something the next team can reuse.",
+        "I built the intake process that gave the product team one view of every request in the company."
+      ], go: { href: "#work", text: "Read the case studies →" } },
+    { id: "engineer", label: "Engineer", points: [
+        "My stories come with acceptance criteria you can test, and I write a spike when we don't know enough yet.",
+        "I'll push to keep automation out of scope until the data underneath it is clean.",
+        "I write software with Claude Code on my own projects, so I have a feel for what's behind an estimate."
+      ], go: { href: "#how", text: "How I work →" } }
+  ],
+
+  about: [
+    "For almost two years I was a product manager at COMC, an online consignment marketplace for trading cards. The company saw room to grow in Trading Card Games, and I got to lead that work, from the first collector interviews to a dedicated storefront launched one game at a time.",
+    "A storefront only keeps its promise if a real card can be received, photographed, identified, graded and shipped, so a lot of my time went to the warehouse floor. I love working with people, whether that's operators showing me where a process breaks, engineers working through a spec, or a founder deciding what to test next.",
+    "I care about hearing customers in their own words, and I love to learn, which is a large part of why I've spent this year building with AI. Right now I'm running customer discovery for Klasma, a real estate startup that hasn't launched yet, and looking for my next product role."
+  ],
+  tools: ["Customer interviews", "Opportunity solution trees", "Assumption testing", "Roadmaps", "User stories", "Marketplaces & eBay", "AI evaluation", "Claude Code", "SQL", "Python", "Power BI", "Jira"],
+  offclock: "You'll find me in the woodshop, or on stage doing improv and comedy.",
+
+  values: [
+    { title: "Products with a physical side", text: "A lot of my work has depended on something physical going right: a card getting photographed, a package getting logged, a station getting set up on a new floor. I like those problems, and I've learned to watch the operators work before I write anything down." },
+    { title: "Purposeful with AI", text: "I use AI where it makes the work better, and I check what it gives me. At COMC I ran a blind comparison of an AI grading model against human graders to decide where it could be trusted. On my own time I built a job-search system in Claude Code that handles everything from finding roles to interview prep." },
+    { title: "The customer's voice, every week", text: "I try to talk to customers every week rather than once at the start of a project. At Klasma that means story-based interviews, an opportunity solution tree, and a small test of the riskiest assumption before anything gets built." }
+  ],
+
+  caseLede: "Each starts with the result. Open one for the problem, what I did and the tradeoff.",
+
+  cases: [
+    { id: "tcg", title: "Launching TCG by COMC", tag: "marketplace launch",
+      result: "A dedicated Trading Card Game storefront whose <b>sales doubled</b> the year after launch.",
+      problem: "COMC's marketplace and tools grew up around sports cards. Trading Card Game collectors shop by game, set, rarity, language and condition, and a general collectibles store didn't feel like it was built for them.",
+      did: "I interviewed buyers and sellers, sorted them into collector personas, and found the price ranges where COMC's consignment model made the most sense. Then I proposed a dedicated eBay storefront, set the metrics we'd judge it by, and coordinated product, engineering, marketing and data work to launch it.",
+      tradeoff: "Moving inventory into a new store could cost us visibility for a while. So we launched one game at a time, Pokémon first and then Magic: The Gathering, and planned links from the main store and a launch event to bring buyers along.",
+      changed: "The storefront became the case for investing further in Trading Card Games, and the plan grew into storefront, catalog, auction and automation milestones." },
+    { id: "ai", title: "Deciding where AI grading could be trusted", tag: "AI evaluation",
+      result: "A rollout plan where an AI model took the cases it handled well and <b>people kept the rest</b>.",
+      problem: "An outside AI model could grade card condition from images. A single accuracy score would have hidden exactly where it went wrong.",
+      did: "I designed a blind comparison against human graders across a large set of images, then split the results by failure mode instead of reporting one average. The model held up on clean images and struggled with off-center cards.",
+      tradeoff: "Full automation would have saved the most labor and carried the most risk. I recommended a segmented rollout instead.",
+      changed: "The findings became requirements, guardrails and release criteria, so the team had a clear rule for when the model's role could grow." },
+    { id: "pipeline", title: "A job-search system built in Claude Code", tag: "AI product · side project",
+      result: "One system that <b>finds, screens and tailors</b> applications, with a separate AI reviewer checking the work.",
+      problem: "A job search is a funnel with manual work at every stage: finding roles across a dozen boards, weeding out stale and duplicate postings, judging fit, tailoring a resume and cover letter, and keeping track of all of it.",
+      did: [
+        "Started from an open-source project and rebuilt most of it for the US market.",
+        "Finds roles from company job boards on six applicant-tracking platforms, LinkedIn, Indeed, Built In, YC and large companies' career sites.",
+        "Screens them by merging duplicates, fetching the full description, and filtering on location, pay, years required and posting age.",
+        "Tailors each application by scoring fit, then drafting a one-page resume and cover letter from a library of vetted content.",
+        "Checks its own work with a second agent that critiques each draft, plus a test of how an applicant-tracking system reads the PDF.",
+        "Follows through by logging every application and building interview prep that checks my answers against what I submitted."
+      ],
+      tradeoff: "The hard part was trust, not automation. Every claim has to match my real experience, postings are treated as untrusted input, and I review each document before it goes out. When it recommended a stale posting as new, or rejected roles where five years was only preferred, I treated those like production bugs: found the cause and fixed the rule.",
+      changed: "It runs my whole search, from the first posting to interview prep, and turned a scattered process into one I can measure and improve." },
+    { id: "frontdoor", title: "A front door for product requests", tag: "product operations",
+      result: "The product team could answer any status question, see every ask at once, and make sure <b>nothing fell through the cracks</b>.",
+      problem: "Requests came to product from all over the company and through every channel. Some skipped the queue and went straight to engineers, who weren't sure how to weigh them against the work already in front of them.",
+      did: "I created a product intake process: one place for every request, a weekly intake and triage, and scoring on customer value, business impact and effort. I used an LLM to keep a live tracker of every idea, open issue and tech-debt item, with a view leadership could read, and wrote the team's guide for stories and spikes.",
+      tradeoff: "A process like this only works if it's easier than going around it, so I kept it light. Requests that didn't make the cut were closed as Won't Do, with the reasoning written down, so nobody was left wondering.",
+      changed: "Engineers could focus on the work they'd committed to, status questions got a quick answer instead of a meeting, and the team could triage with the whole picture in view." },
+    { id: "auctions", title: "Auctions for any storefront", tag: "platform",
+      result: "Auctions grew into a <b>large share of the storefront's sales</b>, at a higher average price than fixed-price listings.",
+      problem: "Auctions were wired to a single storefront. The request I was handed was narrow: send Trading Card Game auctions to the new store.",
+      did: "I wrote the requirements so the destination became an input to auction jobs, seller events, bids and transfers, rather than a hard-coded value, and owned the roadmap for the migration.",
+      tradeoff: "A hard-coded fix would have shipped sooner. The reusable version took more work up front, though it meant the next storefront or seller event wouldn't need a rewrite.",
+      changed: "Once the sales data by format came in, I moved more of the roadmap toward auctions." },
+    { id: "imaging", title: "Imaging hardware, from prototype to production", tag: "hardware rollout",
+      result: "An early imaging prototype became <b>production workflows at both sites</b>.",
+      problem: "A lightbox about the size of a minifridge could photograph both sides of a card at once. It touched robotics, engineering, IT and operations, and needed someone to pull those groups together.",
+      did: "I got the affected teams aligned first, then ran controlled tests with a veteran operator to find missing requirements, work out the station layout, and see how quickly a new hire could learn it. I also managed the hardware, network and backend dependencies.",
+      tradeoff: "Not every card images cleanly. Rather than force it, I designed an exception state so a card that failed imaging kept its place instead of getting lost.",
+      changed: "Imaging moved onto modular tools that are easier to train on, maintain and extend to new kinds of inventory." }
+  ],
+
+  steps: [
+    { b: "Talk to customers every week", t: "Small, regular conversations keep up with a product in a way that one big research phase, already out of date by launch, can't." },
+    { b: "Ask about the last time", t: "People are unreliable at predicting what they'd do and much better at remembering what they did, so I ask for a specific story instead of an opinion." },
+    { b: "Keep my idea out of the room", t: "Compliments aren't data. At Klasma I rewrote our interview prompts to take out questions that nudged people toward an answer." },
+    { b: "Map opportunities before solutions", t: "I tie the work to an outcome, map the opportunities under it, and compare a few solutions rather than falling for the first one." },
+    { b: "Test the assumption, not the whole idea", t: "A blind test, one pilot station, one game at a time. Whatever is cheapest and most likely to prove me wrong." },
+    { b: "Treat one mention as a lead", t: "If something comes up in a single interview, it's worth following up, though it isn't a finding yet." }
+  ],
+
+  jobs: [
+    { when: "Oct 2026 – now", title: "Product Manager (Contract)", org: "Klasma", text: "Customer discovery for a pre-launch co-ownership real estate platform. I recruit and run story-based interviews, map what we learn into an opportunity solution tree, and turn early findings into low-fi prototypes, each with a test for its riskiest assumption." },
+    { when: "Oct 2024 – Jun 2026", title: "Product Manager", org: "COMC", text: "Led product for the Trading Card Game category, covering the storefront, catalog and search, auctions, imaging and intake. Created the product intake process for requests from across the company, and worked with engineering, operations, marketing and robotics across two sites." },
+    { when: "Summer 2023", title: "Product Planning Intern", org: "PACCAR (Kenworth)", text: "Interviewed fleet customers at trade shows and built tools that compared competitor trucks, which fed into long-term platform strategy for Kenworth." },
+    { when: "2024", title: "BBA, Finance & Information Systems", org: "University of Washington, Foster School of Business", text: "Second place in The Pokémon Company International Case Competition. Machine learning capstone on generative AI and database analysis." }
+  ],
+
+  closer: "Hiring a product manager? <span>I'd like to hear about it.</span>"
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const gh = `https://github.com/${PROFILE.githubUser}`;
+
+$("who").textContent = PROFILE.name.toLowerCase();
+$("h1").textContent = `${PROFILE.name}, ${PROFILE.role}`;
+$("h1-print").textContent = PROFILE.name;
+$("role").textContent = PROFILE.role;
+$("tagline").textContent = PROFILE.tagline;
+$("status").textContent = "● " + PROFILE.status;
+$("offclock").textContent = PROFILE.offclock;
+$("closer").innerHTML = PROFILE.closer;
+$("email-link").href = `mailto:${PROFILE.email}`;
+$("email-text").textContent = PROFILE.email;
+$("foot").textContent = `${PROFILE.name}, ${new Date().getFullYear()}. Made by hand, more or less.`;
+document.querySelectorAll("[data-link]").forEach(a => a.href = a.dataset.link === "linkedin" ? PROFILE.linkedin : gh);
+
+/* name ladder */
+const letters = [...PROFILE.name.toUpperCase()];
+const ladder = $("ladder");
+ladder.style.setProperty("--n", letters.length);
+ladder.innerHTML = ["r1", "r2", "r3"].map(r =>
+  `<div class="row ${r}">${letters.map(ch => `<span>${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("")}</div>`).join("");
+
+/* reader lens */
+function showLens(id) {
+  const l = PROFILE.lenses.find(x => x.id === id) || PROFILE.lenses[0];
+  document.querySelectorAll("#lens-tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === l.id));
+  $("lens-panel").innerHTML = `<ul>${l.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul><a class="go" href="${l.go.href}">${esc(l.go.text)}</a>`;
+}
+$("lens-tabs").innerHTML = PROFILE.lenses.map(l => `<button type="button" role="tab" data-id="${l.id}">${esc(l.label)}</button>`).join("");
+$("lens-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showLens(b.dataset.id); });
+$("lens-tabs").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const btns = [...$("lens-tabs").querySelectorAll("button")];
+  const i = btns.indexOf(document.activeElement); if (i < 0) return;
+  const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+  n.focus(); showLens(n.dataset.id);
+});
+showLens(new URLSearchParams(location.search).get("for") || "recruiter");
+
+$("values").innerHTML = PROFILE.values.map((v, i) => `
+  <div class="value"><div class="num rough2">${String(i + 1).padStart(2, "0")}</div><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join("");
+
+/* case studies: result first, detail on open, each one linkable */
+$("case-lede").textContent = PROFILE.caseLede;
+$("cases").innerHTML = PROFILE.cases.map(c => `
+  <li id="case-${c.id}"><details>
+    <summary>
+      <div><h3>${esc(c.title)}</h3><span class="tag paint">${esc(c.tag)}</span><span class="result">${c.result}</span></div>
+      <span class="toggle" aria-hidden="true">+</span>
+    </summary>
+    <div class="case-body">
+      <div><h4>The problem</h4><p>${esc(c.problem)}</p></div>
+      <div><h4>What I did</h4>${Array.isArray(c.did) ? `<ul class="did">${c.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : `<p>${esc(c.did)}</p>`}</div>
+      <div class="full"><h4>The tradeoff</h4><p>${esc(c.tradeoff)}</p></div>
+      <div><h4>What it changed</h4><p>${esc(c.changed)}</p></div>
+    </div>
+  </details></li>`).join("");
+const openHash = () => { const el = document.querySelector(location.hash); if (el && el.id.startsWith("case-")) el.querySelector("details").open = true; };
+window.addEventListener("hashchange", openHash); if (location.hash) openHash();
+$("open-all").onclick = () => document.querySelectorAll(".cases details").forEach(d => d.open = true);
+$("close-all").onclick = () => document.querySelectorAll(".cases details").forEach(d => d.open = false);
+window.addEventListener("beforeprint", () => document.querySelectorAll(".cases details").forEach(d => d.open = true));
+
+/* how I work */
+$("steps").innerHTML = PROFILE.steps.map(s => `<li><b>${esc(s.b)}</b><span>${esc(s.t)}</span></li>`).join("");
+$("jobs-list").innerHTML = PROFILE.jobs.map(j => `
+  <li><div class="when">${esc(j.when)}</div>
+  <div><h3>${esc(j.title)} <em>at ${esc(j.org)}</em></h3><p>${esc(j.text)}</p></div></li>`).join("");
+$("about-text").innerHTML = PROFILE.about.map(p => `<p>${esc(p)}</p>`).join("");
+$("tools").innerHTML = PROFILE.tools.map(t => `<li>${esc(t)}</li>`).join("");
+
+$("copy-email").onclick = async e => {
+  try { await navigator.clipboard.writeText(PROFILE.email); e.target.textContent = "Copied."; }
+  catch { e.target.textContent = PROFILE.email; }
+  setTimeout(() => e.target.textContent = "Copy email address", 2000);
+};
+</script>
+</body>
+</html>
