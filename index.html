@@ -104,8 +104,7 @@
   }
   .row span { display: flex; align-items: center; justify-content: center; padding: .25em 0 .18em; border-left: .07em solid currentColor; line-height: 1; }
   .row span:last-child { border-right: .07em solid currentColor; }
-  .row.r1, .row.r2 { color: var(--pink); }
-  .row.r2 span:nth-child(n+6) { color: var(--blue); }
+  .row.r1 { color: var(--pink); }
   .row.r3 { color: var(--blue); opacity: .85; height: .9em; overflow: hidden; border-bottom: 0; }
   .row span:nth-child(3n+2) { transform: translateY(.04em) rotate(-3deg); }
   .row span:nth-child(4n+1) { transform: rotate(2deg); }
@@ -141,6 +140,7 @@
   .slab small { display: block; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; margin-top: 4px; }
 
   /* ---------- sections ---------- */
+  main { overflow-x: clip; } /* the tilted red section would otherwise widen the page on phones */
   section { position: relative; padding: 80px 5vw; }
   .label { display: inline-block; font-family: var(--display); font-size: clamp(30px, 5.5vw, 64px); line-height: 1; margin-bottom: 18px; color: var(--pink); text-transform: uppercase; }
   .label.blue { color: var(--blue-lift); }
@@ -186,13 +186,14 @@
   .case-body ul.did li { padding-left: 18px; position: relative; margin-bottom: 8px; }
   .case-body ul.did li::before { content: '■'; position: absolute; left: 0; color: var(--pink); font-size: 11px; top: 5px; }
   .case-body .full { grid-column: 1 / -1; border-left: 6px solid var(--pink); padding-left: 16px; font-style: italic; }
+  .case-body .more { margin-top: 12px; font-weight: 700; }
   .case-tools { font-size: 15px; margin-top: 18px; }
   .case-tools button { font: inherit; font-weight: 700; background: none; border: 0; color: var(--ink); text-decoration: underline; cursor: pointer; padding: 0; margin-right: 18px; }
 
   /* ---------- experience ---------- */
   .red-section { --fill: var(--red); margin: 40px 0; transform: rotate(-1.5deg); }
   .red-section > * { transform: rotate(1.5deg); }
-  .red-section .label { color: var(--navy); margin-bottom: 36px; }
+  .red-section .label { color: var(--ink); margin-bottom: 36px; }
   .jobs { list-style: none; max-width: 940px; }
   .jobs li { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 22px 0; border-top: 3px solid var(--navy); }
   .jobs li:last-child { border-bottom: 3px solid var(--navy); }
@@ -254,7 +255,7 @@
 
 <div class="bar">
   <div id="who"></div>
-  <nav aria-label="Sections"><a href="#about">about</a><a href="#work">case studies</a><a href="#jobs">experience</a><a href="#how">how I work</a><a href="#contact">contact</a></nav>
+  <nav aria-label="Sections"><a href="#work">case studies</a><a href="#about">about</a><a href="#jobs">experience</a><a href="#how">how I work</a><a href="#contact">contact</a></nav>
 </div>
 
 <header class="hero">
@@ -287,6 +288,13 @@
 </header>
 
 <main id="main">
+<section id="work" aria-labelledby="work-h">
+  <div class="label rough2" id="work-h">Case studies<span class="stroke"></span></div>
+  <p class="lede" id="case-lede"></p>
+  <ul class="cases" id="cases"></ul>
+  <div class="case-tools"><button type="button" id="open-all">Open all</button><button type="button" id="close-all">Close all</button></div>
+</section>
+
 <section id="about" aria-labelledby="about-h">
   <div class="label rough2" id="about-h">About<span class="stroke"></span></div>
   <div class="about">
@@ -303,13 +311,6 @@
 <section id="bring" aria-labelledby="bring-h">
   <div class="label blue rough2" id="bring-h">What I bring<span class="stroke"></span></div>
   <div class="values" id="values"></div>
-</section>
-
-<section id="work" aria-labelledby="work-h">
-  <div class="label rough2" id="work-h">Case studies<span class="stroke"></span></div>
-  <p class="lede" id="case-lede"></p>
-  <ul class="cases" id="cases"></ul>
-  <div class="case-tools"><button type="button" id="open-all">Open all</button><button type="button" id="close-all">Close all</button></div>
 </section>
 
 <section id="jobs" class="red-section paint" aria-labelledby="jobs-h">
@@ -374,7 +375,7 @@ const PROFILE = {
   about: [
     "For almost two years I was a product manager at COMC, an online consignment marketplace for trading cards. The company saw room to grow in Trading Card Games, and I got to lead that work, from the first collector interviews to a dedicated storefront launched one game at a time.",
     "A storefront only keeps its promise if a real card can be received, photographed, identified, graded and shipped, so a lot of my time went to the warehouse floor. I love working with people, whether that's operators showing me where a process breaks, engineers working through a spec, or a founder deciding what to test next.",
-    "I care about hearing customers in their own words, and I love to learn, which is a large part of why I've spent this year building with AI. Right now I'm running customer discovery for Klasma, a real estate startup that hasn't launched yet, and looking for my next product role."
+    "I care about hearing customers in their own words, and I love to learn, which is a large part of why I've spent the past year building with AI. Right now I'm running customer discovery for Klasma, a real estate startup that hasn't launched yet, and looking for my next product role."
   ],
   tools: ["Customer interviews", "Opportunity solution trees", "Assumption testing", "Roadmaps", "User stories", "Marketplaces & eBay", "AI evaluation", "Claude Code", "SQL", "Python", "Power BI", "Jira"],
   offclock: "You'll find me in the woodshop, or on stage doing improv and comedy.",
@@ -413,6 +414,18 @@ const PROFILE = {
       ],
       tradeoff: "The hard part was trust, not automation. Every claim has to match my real experience, postings are treated as untrusted input, and I review each document before it goes out. When it recommended a stale posting as new, or rejected roles where five years was only preferred, I treated those like production bugs: found the cause and fixed the rule.",
       changed: "It runs my whole search, from the first posting to interview prep, and turned a scattered process into one I can measure and improve." },
+    { id: "tablescribe", title: "A transcript that knows who was talking", tag: "AI product · side project",
+      result: "A tool that turns one phone recording of a group into a transcript with names on it, and <b>says so when it isn't sure</b>.",
+      problem: "I record my D&D nights on one phone in the middle of the table. Speech-to-text gives me the words but not who said them, and seven people sharing a microphone talk over each other constantly.",
+      did: [
+        "Matched each stretch of speech to voices I had named by ear, after finding that the speaker model's own groups merged different people.",
+        "Added a step where Claude reads the conversation alongside how well each voice fits, and names a line only when it's sure enough.",
+        "Labeled six minutes from each of two real sessions by ear, without seeing the tool's answers, and scored it against them.",
+        "Kept the audio on an ordinary laptop. Only transcript text goes to Claude, along with any notes I choose to check against it."
+      ],
+      tradeoff: "A wrong name is worse than a missing one, so the tool leaves a line unsure instead of guessing. That was 15% of lines in one session and 22% in the other, and it asks me about the ones that matter most.",
+      changed: "Reading the conversation took it from the right person on 65% of lines to 80% in one session, and from 55% to 65% in a much noisier one. I treat those as a best case, because I chose the rules on the same recordings.",
+      link: { href: "https://github.com/mjiles/tablescribe", text: "See the code on GitHub →" } },
     { id: "frontdoor", title: "A front door for product requests", tag: "product operations",
       result: "The product team could answer any status question, see every ask at once, and make sure <b>nothing fell through the cracks</b>.",
       problem: "Requests came to product from all over the company and through every channel. Some skipped the queue and went straight to engineers, who weren't sure how to weigh them against the work already in front of them.",
@@ -474,7 +487,7 @@ document.querySelectorAll("[data-link]").forEach(a => a.href = a.dataset.link ==
 const letters = [...PROFILE.name.toUpperCase()];
 const ladder = $("ladder");
 ladder.style.setProperty("--n", letters.length);
-ladder.innerHTML = ["r1", "r2", "r3"].map(r =>
+ladder.innerHTML = ["r1", "r3"].map(r =>
   `<div class="row ${r}">${letters.map(ch => `<span>${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("")}</div>`).join("");
 
 /* reader lens */
@@ -509,10 +522,10 @@ $("cases").innerHTML = PROFILE.cases.map(c => `
       <div><h4>The problem</h4><p>${esc(c.problem)}</p></div>
       <div><h4>What I did</h4>${Array.isArray(c.did) ? `<ul class="did">${c.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : `<p>${esc(c.did)}</p>`}</div>
       <div class="full"><h4>The tradeoff</h4><p>${esc(c.tradeoff)}</p></div>
-      <div><h4>What it changed</h4><p>${esc(c.changed)}</p></div>
+      <div><h4>What it changed</h4><p>${esc(c.changed)}</p>${c.link ? `<p class="more"><a href="${esc(c.link.href)}" target="_blank" rel="noopener">${esc(c.link.text)}</a></p>` : ""}</div>
     </div>
   </details></li>`).join("");
-const openHash = () => { const el = document.querySelector(location.hash); if (el && el.id.startsWith("case-")) el.querySelector("details").open = true; };
+const openHash = () => { const el = document.getElementById(location.hash.slice(1)); if (el && el.id.startsWith("case-")) el.querySelector("details").open = true; };
 window.addEventListener("hashchange", openHash); if (location.hash) openHash();
 $("open-all").onclick = () => document.querySelectorAll(".cases details").forEach(d => d.open = true);
 $("close-all").onclick = () => document.querySelectorAll(".cases details").forEach(d => d.open = false);
